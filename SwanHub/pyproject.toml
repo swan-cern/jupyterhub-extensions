@@ -22,6 +22,7 @@ GitHub = "https://github.com/swan-cern/jupyterhub-extensions"
 
 [project.scripts]
 swanhub = "swanhub.app:main"
+swanblockedusersculler = "swanhub.services.swanblockedusersculler:main"
 
 [build-system]
 requires = ["hatchling==1.27.0"]

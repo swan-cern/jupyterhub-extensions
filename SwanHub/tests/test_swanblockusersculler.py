@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
-from swanculler.swanblockedusersculler import check_blocked_users
+from swanhub.services.swanblockedusersculler import check_blocked_users
 from tornado.httpclient import HTTPRequest
 
 # ---------------------------------------------------------------------------
@@ -93,7 +93,7 @@ AUDIENCE = "aud"
 def mock_http(monkeypatch):
     def _create(handler=None):
         client = MockHTTPClient(handler=handler)
-        monkeypatch.setattr("swanculler.swanblockedusersculler.AsyncHTTPClient", lambda: client)
+        monkeypatch.setattr("swanhub.services.swanblockedusersculler.AsyncHTTPClient", lambda: client)
         return client
 
     return _create

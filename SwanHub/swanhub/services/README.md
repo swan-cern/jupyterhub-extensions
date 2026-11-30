@@ -1,22 +1,10 @@
-# SwanCuller
+# SwanHub services
 
-JupyterHub services that checks and cleans user sessions.
+JupyterHub services used by SWAN.
 
-## Requirements
+## `swanblockedusersculler`
 
-This module requires and installs Tornado.
-
-## Installation
-
-Install the package:
-
-```bash
-pip install swanculler
-```
-
-## `swanblockedusersculler` service usage
-
-`swanblockedusersculler` is a JupyterHub service that checks and delete user sessions for blocked users.
+`swanblockedusersculler` is a JupyterHub service that checks and delete user sessions for blocked users using CERN's Authorization Service API.
 
 Call the binary and specify configuration parameters:
 ```bash

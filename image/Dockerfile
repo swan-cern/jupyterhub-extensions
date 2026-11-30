@@ -36,7 +36,6 @@ RUN pip3 install --no-cache uv && \
         jupyterhub-idle-culler==1.4.0 \
         # SWAN packages
         keycloakauthenticator==4.0.15 \
-        swanculler==1.0.10 \
         swanhub==1.0.27 \
         swanspawner==1.2.58
 

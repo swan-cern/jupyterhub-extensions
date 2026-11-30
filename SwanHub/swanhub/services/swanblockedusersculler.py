@@ -1,4 +1,4 @@
-"""Script to check for blocked users and cull their servers."""
+"""Script to check for blocked users using CERN's Authorization Service API and cull their servers."""
 
 import json
 import os
