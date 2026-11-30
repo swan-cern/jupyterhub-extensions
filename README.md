@@ -5,7 +5,7 @@ Repository that stores all the JupyterHub extensions for SWAN.
 * [KeyCloakAuthenticator](KeyCloakAuthenticator) - OIDC authenticator for SWAN, compatible with KeyCloak
 * [SwanHub](SwanHub) - JupyterHub wrapper that automatically configures the SWAN templates and handlers
     * [SwanHub services](SwanHub/swanhub/services) - JupyterHub services used by SWAN
-* [SwanSpawner](SwanSpawner) - Spawner for JupyterHub that enables configuring a session with CVMFS/LCG stacks, support for GPU, oAuth tokens, etc
+    * [SwanHub spawner](SwanHub/swanhub/spawner) - Spawner for JupyterHub that enables configuring a session with CVMFS/LCG stacks, support for GPU, oAuth tokens, etc
 
 ### Create a release
 
@@ -30,7 +30,6 @@ source .venv/bin/activate
 ```bash
 uv pip install -e KeyCloakAuthenticator/
 uv pip install -e SwanHub/
-uv pip install -e SwanSpawner/
 ```
 
 - Install dev dependencies:
@@ -132,7 +131,7 @@ c.KeyCloakAuthenticator.admin_groups = {"swan-admins"}
 # ================================================
 
 # Use a custom local process spawner:
-c.JupyterHub.spawner_class = "swanspawner.localswanspawner.LocalSwanSpawner"
+c.JupyterHub.spawner_class = "swanhub.spawner.localswanspawner.LocalSwanSpawner"
 
 # Set the path to the options form config
 c.LocalSwanSpawner.options_form_config = "options_form.yaml"

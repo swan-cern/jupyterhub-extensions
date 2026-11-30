@@ -5,7 +5,7 @@ Unit tests for swanspawner.py functions
 import os
 
 import pytest
-from swanspawner.swanspawner import get_repo_name_from_options
+from swanhub.spawner.swanspawner import get_repo_name_from_options
 
 
 class TestGetRepoNameFromOptions:

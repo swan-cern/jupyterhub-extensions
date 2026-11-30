@@ -2,7 +2,7 @@
 
 JupyterHub services used by SWAN.
 
-## `swanblockedusersculler`
+## Blocked users culler
 
 `swanblockedusersculler` is a JupyterHub service that checks and delete user sessions for blocked users using CERN's Authorization Service API.
 
@@ -20,3 +20,17 @@ Configuration parameters:
 * auth_url: URL to fetch CERN access token
 * auth_client_id: Client ID for blocked user check (default=$AUTH_CLIENT_ID)
 * auth_client_secret: Client secret for blocked user check (default=$AUTH_CLIENT_SECRET)
+
+## Ticket refresh service
+
+`swanticketrefresher` is intended to be run as a JupyterHub service, that calls bash scripts to check and renew kerberos tokens for the users.
+
+Call the script and specify configuration parameters:
+```bash
+swanticketrefresher --every=600
+```
+
+Configuration parameters:
+* `--url`: The JupyterHub API URL (default=$JUPYTERHUB_API_URL)
+* `--every`: The interval (in seconds) for checking tickets (default=600)
+* `--hooks_dir`: Path to the directory for the krb tickets script (check_ticket.sh) (default="/srv/jupyterhub/culler")

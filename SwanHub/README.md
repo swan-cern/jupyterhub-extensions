@@ -25,3 +25,11 @@ Start SwanHub as you would for JupyterHub, and with the same configurations. Exa
 ```bash
 swanhub --config /path/to/my/jupyterhub_config.py
 ```
+
+## Services
+
+SWAN JupyterHub services can be found in the [services submodule](swanhub/services/).
+
+## Spawner
+
+The SWAN spawner can be found in the [spawner submodule](swanhub/spawner/).

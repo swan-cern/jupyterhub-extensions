@@ -39,7 +39,6 @@ class SWAN(app.JupyterHub):
             in_app_include=[
                 "keycloakauthenticator",
                 "swanhub",
-                "swanspawner",
             ],
             integrations=[
                 AsyncioIntegration(),

@@ -5,7 +5,7 @@ description = "Custom SWAN templates and handlers for JupyterHub"
 readme = "README.md"
 license = "AGPL-3.0"
 authors = [{ name = "SWAN Admins" }]
-keywords = ["JupyterHub", "SWAN", "CERN"]
+keywords = ["JupyterHub", "Spawner", "SWAN", "CERN"]
 classifiers = [
     "Intended Audience :: Developers",
     "Intended Audience :: System Administrators",
@@ -14,7 +14,14 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 requires-python = ">=3.12"
-dependencies = ["jupyterhub==5.5.4", "sentry-sdk[tornado,pure-eval]==2.73.0"]
+dependencies = [
+    "jupyterhub==5.5.4",
+    "sentry-sdk[tornado,pure-eval]==2.73.0",
+    "jupyterhub-kubespawner==6.2.0",
+    "kubernetes==36.0.3",
+    "kubernetes-asyncio==36.1.0",
+    "tornado",
+]
 
 [project.urls]
 Homepage = "https://github.com/swan-cern/jupyterhub-extensions"
@@ -23,6 +30,7 @@ GitHub = "https://github.com/swan-cern/jupyterhub-extensions"
 [project.scripts]
 swanhub = "swanhub.app:main"
 swanblockedusersculler = "swanhub.services.swanblockedusersculler:main"
+swanticketrefresher = "swanhub.services.swanticketrefresher:main"
 
 [build-system]
 requires = ["hatchling==1.27.0"]

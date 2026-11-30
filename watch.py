@@ -31,7 +31,6 @@ JUPYTER_STATIC_DIR = Path(sys.prefix) / "share/jupyterhub/static"
 packages = {
     "KeyCloakAuthenticator/keycloackauthenticator": "keycloackauthenticator",
     "SwanHub/swanhub": "swan",
-    "SwanSpawner/swanspawner": "swanspawner",
 }
 
 
