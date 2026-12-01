@@ -404,7 +404,11 @@ class KeyCloakAuthenticator(GenericOAuthenticator):
                     self.log.info(
                         "User %s oAuth tokens refreshed, took %s seconds" % (user.name, (time.time() - start))
                     )
-                    return {"auth_state": auth_state, "groups": None}
+
+                    auth_state = self.modify_auth_state_hook(self, auth_state)
+                    groups = await self.get_user_groups(auth_state)
+
+                    return {"auth_state": auth_state, "groups": sorted(groups)}
 
             except HTTPError as e:
                 self.log.error("Failure calling the renew endpoint: %s (code: %s)" % (e.read(), e.code))
