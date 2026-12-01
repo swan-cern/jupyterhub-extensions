@@ -406,9 +406,14 @@ class KeyCloakAuthenticator(GenericOAuthenticator):
                     )
 
                     auth_state = self.modify_auth_state_hook(self, auth_state)
-                    groups = await self.get_user_groups(auth_state)
+                    auth_model = {"auth_state": auth_state}
+                    if self.manage_groups:
+                        groups = await self.get_user_groups(auth_state)
+                        auth_model["groups"] = sorted(groups)
+                        if self.admin_groups:
+                            auth_model["admin"] = bool(groups & self.admin_groups)
 
-                    return {"auth_state": auth_state, "groups": sorted(groups)}
+                    return auth_model
 
             except HTTPError as e:
                 self.log.error("Failure calling the renew endpoint: %s (code: %s)" % (e.read(), e.code))
