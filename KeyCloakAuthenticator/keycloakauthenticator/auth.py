@@ -288,11 +288,14 @@ class KeyCloakAuthenticator(GenericOAuthenticator):
     def modify_auth_state_hook(self, authenticator, auth_state):
         try:
             decoded_token = self._decode_token(auth_state["access_token"])
-            if decoded_token is None:
-                # The access token expired (e.g. the userinfo endpoint still accepted it due to clock skew).
-                # Raise a 4xx client error so that upstream refresh_user treats it as a rejected token
-                # and falls back to the refresh token, instead of requiring a new login.
-                raise HTTPClientError(401, "Access token expired")
+            if decoded_token is None or (
+                "exp" in decoded_token and decoded_token["exp"] < (time.time() + self.auth_refresh_age + 60)
+            ):
+                # Upstream only refresh a token when it is considered expired on the oauth server and a 4xx error is returned.
+                # This forces a refresh by simulating such an error when:
+                # - the token is expired here but not on the oauth server (clock skew)
+                # - the token would become invalid before the next refresh period (so the token is guaranteed to be always valid) (60s buffer to account for clock skew)
+                raise HTTPClientError(401, "Access token must be refreshed")
             user_roles = self.claim_roles_key(self, decoded_token)
             auth_state["roles"] = list(user_roles)
         except HTTPClientError:
