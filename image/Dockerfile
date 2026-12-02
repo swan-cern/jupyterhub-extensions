@@ -38,7 +38,7 @@ RUN pip3 install --no-cache uv && \
         keycloakauthenticator==4.0.15 \
         swanculler==1.0.10 \
         swanhub==1.0.27 \
-        swanspawner==1.2.57
+        swanspawner==1.2.58
 
 
 # Install kS4U
