@@ -561,6 +561,47 @@ class TestKeyCloakAuthenticator:
             assert result["auth_state"]["refresh_token"] == "new-refresh"
             assert result["auth_state"]["exchanged_tokens"] == {"service-a": "exchanged"}
 
+        async def test_returns_updated_groups_on_success(self, authenticator, monkeypatch):
+            monkeypatch.setattr(authenticator, "_decode_token", lambda token, options=None: {"exp": 9999999999})
+
+            async def mock_refresh_token(_):
+                return "new-access", "new-refresh"
+
+            async def mock_exchange_tokens(_):
+                return {}
+
+            monkeypatch.setattr(authenticator, "_refresh_token", mock_refresh_token)
+            monkeypatch.setattr(authenticator, "_exchange_tokens", mock_exchange_tokens)
+            monkeypatch.setattr(authenticator, "claim_roles_key", lambda *_: {"user-roles", "new-group"})
+
+            result = await authenticator.refresh_user(self._make_mock_user())
+            assert result["groups"] == ["new-group", "user-roles"]
+
+        async def test_returns_updated_admin_on_success(self, authenticator, monkeypatch):
+            authenticator.admin_groups = {"admins"}
+            monkeypatch.setattr(authenticator, "_decode_token", lambda token, options=None: {"exp": 9999999999})
+
+            async def mock_refresh_token(_):
+                return "new-access", "new-refresh"
+
+            async def mock_exchange_tokens(_):
+                return {}
+
+            monkeypatch.setattr(authenticator, "_refresh_token", mock_refresh_token)
+            monkeypatch.setattr(authenticator, "_exchange_tokens", mock_exchange_tokens)
+
+            mock_user = self._make_mock_user()
+
+            monkeypatch.setattr(authenticator, "claim_roles_key", lambda *_: {"user-roles", "admins"})
+            result = await authenticator.refresh_user(mock_user)
+            assert result["groups"] == ["admins", "user-roles"]
+            assert result["admin"]
+
+            monkeypatch.setattr(authenticator, "claim_roles_key", lambda *_: {"user-roles"})
+            result = await authenticator.refresh_user(mock_user)
+            assert result["groups"] == ["user-roles"]
+            assert not result["admin"]
+
         async def test_returns_false_when_exchange_tokens_fails(self, authenticator, monkeypatch):
             monkeypatch.setattr(authenticator, "_decode_token", lambda token, options=None: {"exp": 9999999999})
 
