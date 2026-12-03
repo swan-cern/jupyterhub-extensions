@@ -67,9 +67,6 @@ ignore = [
 "SwanHub/swanhub/spawner/swanspawner.py" = [
     "E721", # type-comparison
 ]
-"SwanHub/swanhub/spawner/__init__.py" = [
-    "F403", # undefined-local-with-import-star
-]
 "SwanHub/swanhub/spawner/*" = [
     "B904", # raise-without-from-inside-except
 ]
