@@ -8,7 +8,7 @@ Add basic labels to the spawned pod.
 class SwanLabelPodHookHandler:
     def __init__(self, spawner, pod):
         """
-        :type spawner: swanspawner.swankubespawner.SwanKubeSpawner
+        :type spawner: swanhub.spawner.swankubespawner.SwanKubeSpawner
         :type pod: V1Pod
         """
         self.spawner = spawner

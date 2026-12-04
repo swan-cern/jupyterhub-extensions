@@ -4,18 +4,12 @@ Spawner for JupyterHub that enables configuring a session with CVMFS/LCG stacks,
 If Binder is used to configure the container image used, it reverts to the default upstream configuration.
 Requires Kubernetes.
 
-## Installation
-
-```bash
-pip3 install swanspawner
-```
-
 ## Usage
 
 Add to your JupyterHub config file
 
 ```python
-c.JupyterHub.spawner_class = "swanspawner.swankubespawner.SwanKubeSpawner"
+c.JupyterHub.spawner_class = "swanhub.spawner.swankubespawner.SwanKubeSpawner"
 ```
 
 If you deploy with Kubernetes.
@@ -119,18 +113,8 @@ Options type selection
       # ...
   # ...
 ```
-An example yaml file can be seen in [options_form_config.yaml]()
+An example yaml file can be seen in [options_form_config.yaml](options_form_config.yaml).
 
 ## Ticket refresh service
 
-This module includes a `swanticketrefresher` command intended to be run as a JupyterHub service, that calls bash scripts to check and renew kerberos tokens for the users.
-
-Call the script and specify configuration parameters:
-```bash
-swanticketrefresher --every=600
-```
-
-Configuration parameters:
-* `--url`: The JupyterHub API URL (default=$JUPYTERHUB_API_URL)
-* `--every`: The interval (in seconds) for checking tickets (default=600)
-* `--hooks_dir`: Path to the directory for the krb tickets script (check_ticket.sh) (default="/srv/jupyterhub/culler")
+In order for Kerberos tokens to be refreshed, you will need to run the [`swanticketrefresher` service](../services/README.md#ticket-refresh-service).

@@ -1,6 +1,6 @@
 from jupyterhub.spawner import SimpleLocalProcessSpawner
 
-from swanspawner.swanspawner import define_SwanSpawner_from
+from .swanspawner import define_SwanSpawner_from
 
 
 class LocalSwanSpawner(define_SwanSpawner_from(SimpleLocalProcessSpawner)):

@@ -6,7 +6,7 @@ from threading import Lock
 from unittest.mock import Mock
 
 from kubernetes.client.models import V1NodeStatus
-from swanspawner._gpuinfo import AvailableGPUs
+from swanhub.spawner._gpuinfo import AvailableGPUs
 
 EVENTS_ROLE = "swan-events"
 LHCB_ROLE = "swan-lhcb"

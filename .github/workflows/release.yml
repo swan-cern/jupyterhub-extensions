@@ -10,9 +10,7 @@ on:
         type: choice
         options:
           - KeyCloakAuthenticator
-          - SwanCuller
           - SwanHub
-          - SwanSpawner
       bump:
         description: "Version bump"
         required: true
