@@ -36,7 +36,7 @@ RUN pip3 install --no-cache uv && \
         jupyterhub-idle-culler==1.4.0 \
         # SWAN packages
         keycloakauthenticator==4.0.15 \
-        swanhub==1.0.27
+        swanhub==1.0.28
 
 
 # Install kS4U
