@@ -5,7 +5,7 @@ from math import ceil
 from kubernetes_asyncio.client.rest import ApiException
 from kubernetes_asyncio.config.incluster_config import SERVICE_CERT_FILENAME
 from kubespawner import KubeSpawner
-from traitlets import Dict, Float
+from traitlets import Bool, Dict, Float
 
 from ._gpuinfo import AvailableGPUs
 from .swanspawner import define_SwanSpawner_from
@@ -40,6 +40,12 @@ class SwanKubeSpawner(define_SwanSpawner_from(KubeSpawner)):
     accpy = Dict(
         config=True,
         help="URL of the Acc-Py user image.",
+    )
+
+    use_eos_kerberos_ticket = Bool(
+        config=True,
+        default_value=True,
+        help="If True, will setup Kerberos tokens for accessing EOS."
     )
 
     # Constant that sets a role name for participants of SWAN events
@@ -124,7 +130,7 @@ class SwanKubeSpawner(define_SwanSpawner_from(KubeSpawner)):
 
             # Delete Kubernetes secret storing EOS kerberos ticket of the user
             # Only needed when EOS is enabled (== local_home is False)
-            if not self.local_home:
+            if not self.local_home and self.use_eos_kerberos_ticket:
                 eos_secret_name = f"eos-tokens-{username}"
                 self.log.info(f"Deleting secret {namespace}:{eos_secret_name}")
                 try:

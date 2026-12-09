@@ -8,9 +8,7 @@ from kubernetes_asyncio.client.models import (
     V1Container,
     V1EmptyDirVolumeSource,
     V1EnvVar,
-    V1EnvVarSource,
     V1KeyToPath,
-    V1ObjectFieldSelector,
     V1ObjectMeta,
     V1Secret,
     V1SecretVolumeSource,
@@ -38,8 +36,9 @@ class SwanEosPodHookHandler(SwanTNPodHookHandler):
         # Note: Spark also requires the side container so Spark is disabled when EOS is disabled.
         if self.spawner.eos_enabled:
             await self._create_cernbox_home()
-            eos_secret_name = await self._init_eos_secret()
-            self._init_eos_containers(eos_secret_name)
+            if self.spawner.use_eos_kerberos_ticket:
+                eos_secret_name = await self._init_eos_secret()
+                self._init_eos_containers(eos_secret_name)
 
         return self.pod
 
@@ -119,7 +118,7 @@ class SwanEosPodHookHandler(SwanTNPodHookHandler):
 
     def _init_eos_containers(self, eos_secret_name):
         """
-        Define cern related secrets for spark and eos
+        Define cern related secrets for eos
         """
         notebook_container = self._get_pod_container("notebook")
         username = self.spawner.user.name
