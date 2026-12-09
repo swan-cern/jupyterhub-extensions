@@ -24,6 +24,10 @@ class SwanGPUPodHookHandler(SwanEosPodHookHandler):
         if self._gpu_enabled():
             # Configure GPU allocation
             await self._modify_pod_for_gpu()
+        elif self._high_mem_enabled():
+            # Keep the session off nodes that are too small for it
+            # (GPU sessions are already bound to GPU nodes)
+            self.pod.spec.node_selector = (self.pod.spec.node_selector or {}) | self.spawner.high_mem_node_selector
 
         return self.pod
 
