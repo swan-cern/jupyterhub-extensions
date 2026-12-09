@@ -1,8 +1,14 @@
 """
 Class handling KubeSpawner.modify_pod_hook(spawner,pod) call
 
-Add basic labels to the spawned pod.
+Add basic labels and environments variables to the spawned pod.
 """
+
+from kubernetes_asyncio.client.models import (
+    V1EnvVar,
+    V1EnvVarSource,
+    V1ObjectFieldSelector,
+)
 
 
 class SwanLabelPodHookHandler:
@@ -33,7 +39,21 @@ class SwanLabelPodHookHandler:
         # Disable adding environment variables from Kubernetes services in the same namespace
         self.pod.spec.enable_service_links = False
 
+        self._init_container()
+
         return self.pod
+
+    def _init_container(self):
+        notebook_container = self._get_pod_container("notebook")
+
+        # Set server hostname of the pod running jupyterhub
+        notebook_container.env = self._add_or_replace_by_name(
+            notebook_container.env,
+            V1EnvVar(
+                name="SERVER_HOSTNAME",
+                value_from=V1EnvVarSource(field_ref=V1ObjectFieldSelector(field_path="spec.nodeName")),
+            ),
+        )
 
     def _get_pod_container(self, container_name):
         """

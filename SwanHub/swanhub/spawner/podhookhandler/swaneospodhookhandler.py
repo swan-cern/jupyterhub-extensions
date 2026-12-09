@@ -166,15 +166,6 @@ class SwanEosPodHookHandler(SwanTNPodHookHandler):
             ),
         )
 
-        # Set server hostname of the pod running jupyterhub
-        notebook_container.env = self._add_or_replace_by_name(
-            notebook_container.env,
-            V1EnvVar(
-                name="SERVER_HOSTNAME",
-                value_from=V1EnvVarSource(field_ref=V1ObjectFieldSelector(field_path="spec.nodeName")),
-            ),
-        )
-
         # append as first (it will be first to spawn) side container which currently:
         #  - refreshes the kerberos token and adjust permissions for the user
         self.pod.spec.volumes.append(
