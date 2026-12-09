@@ -118,3 +118,10 @@ class SwanGPUPodHookHandler(SwanEosPodHookHandler):
         return True if the user has requested a GPU
         """
         return self.spawner.user_options[self.spawner.gpu] != "none"
+
+    def _high_mem_enabled(self):
+        """
+        return True if the user has requested at least high_mem_threshold of memory
+        """
+        threshold = self.spawner.high_mem_threshold
+        return threshold is not None and self.spawner.mem_limit >= threshold
