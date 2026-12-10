@@ -123,9 +123,7 @@ class SwanSparkCondorPodHookHandler(SwanGPUPodHookHandler):
                 ),
             )
         )
-        notebook_container.volume_mounts.append(
-            V1VolumeMount(name=hadoop_secret_name, mount_path="/srv/hadoop")
-        )
+        notebook_container.volume_mounts.append(V1VolumeMount(name=hadoop_secret_name, mount_path="/srv/hadoop"))
 
         # configuration to access Spark k8s cluster
         notebook_container.env = self._add_or_replace_by_name(

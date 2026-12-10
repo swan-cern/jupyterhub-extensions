@@ -45,7 +45,7 @@ class SwanKubeSpawner(define_SwanSpawner_from(KubeSpawner)):
     use_eos_kerberos_ticket = Bool(
         config=True,
         default_value=True,
-        help="If True, will setup Kerberos tokens for accessing EOS."
+        help="If True, will setup Kerberos tokens for accessing EOS.",
     )
 
     # Constant that sets a role name for participants of SWAN events
