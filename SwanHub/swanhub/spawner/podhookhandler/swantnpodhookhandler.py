@@ -1,4 +1,4 @@
-from .swanlabelpodhookhandler import SwanLabelPodHookHandler
+from .swanlabelenvpodhookhandler import SwanLabelEnvPodHookHandler
 
 """
 Class handling KubeSpawner.modify_pod_hook(spawner,pod) call
@@ -7,7 +7,7 @@ Perform Technical Network checks.
 """
 
 
-class SwanTNPodHookHandler(SwanLabelPodHookHandler):
+class SwanTNPodHookHandler(SwanLabelEnvPodHookHandler):
     async def get_swan_user_pod(self):
         await super().get_swan_user_pod()
 

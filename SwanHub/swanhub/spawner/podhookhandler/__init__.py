@@ -1,13 +1,13 @@
 from .swaneospodhookhandler import SwanEosPodHookHandler
 from .swangpupodhookhandler import SwanGPUPodHookHandler
-from .swanlabelpodhookhandler import SwanLabelPodHookHandler
+from .swanlabelenvpodhookhandler import SwanLabelEnvPodHookHandler
 from .swansparkcondorpodhookhandler import SwanSparkCondorPodHookHandler
 from .swantnpodhookhandler import SwanTNPodHookHandler
 
 __all__ = [
     "SwanEosPodHookHandler",
     "SwanGPUPodHookHandler",
-    "SwanLabelPodHookHandler",
+    "SwanLabelEnvPodHookHandler",
     "SwanSparkCondorPodHookHandler",
     "SwanTNPodHookHandler",
 ]

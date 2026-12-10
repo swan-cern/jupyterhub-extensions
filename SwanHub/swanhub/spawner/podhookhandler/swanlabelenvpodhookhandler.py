@@ -11,7 +11,7 @@ from kubernetes_asyncio.client.models import (
 )
 
 
-class SwanLabelPodHookHandler:
+class SwanLabelEnvPodHookHandler:
     def __init__(self, spawner, pod):
         """
         :type spawner: swanhub.spawner.swankubespawner.SwanKubeSpawner
@@ -39,11 +39,11 @@ class SwanLabelPodHookHandler:
         # Disable adding environment variables from Kubernetes services in the same namespace
         self.pod.spec.enable_service_links = False
 
-        self._init_container()
+        self._setup_env()
 
         return self.pod
 
-    def _init_container(self):
+    def _setup_env(self):
         notebook_container = self._get_pod_container("notebook")
 
         # Set server hostname of the pod running jupyterhub
