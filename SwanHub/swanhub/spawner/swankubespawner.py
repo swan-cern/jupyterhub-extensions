@@ -2,6 +2,7 @@ import asyncio
 import ssl
 from math import ceil
 
+from jupyterhub.traitlets import ByteSpecification
 from kubernetes_asyncio.client.rest import ApiException
 from kubernetes_asyncio.config.incluster_config import SERVICE_CERT_FILENAME
 from kubespawner import KubeSpawner
@@ -35,6 +36,17 @@ class SwanKubeSpawner(define_SwanSpawner_from(KubeSpawner)):
         default_value=0.5,
         config=True,
         help="Fraction of the memory value selected by the user that will be requested",
+    )
+
+    high_mem_threshold = ByteSpecification(
+        None,
+        config=True,
+        help="From this memory and above, non-GPU sessions land on nodes with labels in high_mem_node_selector",
+    )
+
+    high_mem_node_selector = Dict(
+        config=True,
+        help="Node lables required by sessions with high_mem_threshold",
     )
 
     accpy = Dict(
