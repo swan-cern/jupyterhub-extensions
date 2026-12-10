@@ -112,10 +112,8 @@ class SwanSparkCondorPodHookHandler(SwanGPUPodHookHandler):
         """
 
         notebook_container = self._get_pod_container("notebook")
-        side_container = self._get_pod_container("side-container")
 
-        # pod volume to mount generated hadoop tokens and
-        # side-container volume mount with generated tokens
+        # pod volume to mount generated hadoop tokens
         self.pod.spec.volumes.append(
             # V1Secret for tokens without adjusted permissions
             V1Volume(
@@ -125,14 +123,12 @@ class SwanSparkCondorPodHookHandler(SwanGPUPodHookHandler):
                 ),
             )
         )
-        side_container.volume_mounts.append(
-            V1VolumeMount(name=hadoop_secret_name, mount_path="/srv/side-container/hadoop")
-        )
+        notebook_container.volume_mounts.append(V1VolumeMount(name=hadoop_secret_name, mount_path="/srv/hadoop"))
 
         # configuration to access Spark k8s cluster
         notebook_container.env = self._add_or_replace_by_name(
             notebook_container.env,
-            V1EnvVar(name="KUBECONFIG", value="/srv/notebook/tokens/k8s-user.config"),
+            V1EnvVar(name="KUBECONFIG", value="/srv/hadoop/k8s-user.config"),
         )
 
     def _spark_enabled(self):
